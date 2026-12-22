@@ -17,8 +17,6 @@ import triangle350x197 from "../../img/Triangle_350x197.jpg";
 import triangle350x197_1 from "../../img/Triangle_350x197_1.jpg";
 import place200x290_3 from "../../img/place200x290_3.png";
 
-const filters = ["All", "Websites", "Flayers", "Business Cards"];
-
 const projects = [
   { img: mon, category: "Business Cards" },
   { img: image200, category: "Websites" },
@@ -38,6 +36,8 @@ const projects = [
   { img: triangle350x197_1, category: "Websites" },
   { img: place200x290_3, category: "Flayers" },
 ];
+
+const filters = ["All", ...new Set(projects.map((project) => project.category))];
 
 export class Portfolio extends Component {
   state = {
